@@ -17,6 +17,7 @@ return {
 				go = { "gofumpt" },
 				yaml = { "yamlfmt" },
 				cmake = { "cmakelang" },
+				asm = { "asmfmt" },
 			},
 			format_on_save = {
 				timeout_ms = 2000,

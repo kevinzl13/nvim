@@ -62,6 +62,8 @@ return {
 			"emmet_language_server",
 			"tailwindcss",
 			"cmake",
+			"glslls",
+			"asm_lsp",
 		})
 	end,
 }

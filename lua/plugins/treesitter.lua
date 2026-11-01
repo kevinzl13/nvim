@@ -19,7 +19,7 @@ return {
 			auto_install = true,
 		})
 
-		ts.install({
+		local parsers = {
 			"vim",
 			"vimdoc",
 			"lua",
@@ -41,28 +41,13 @@ return {
 			"css",
 			"cmake",
 			"make",
-		})
+			"nasm",
+		}
+
+		ts.install(parsers)
 
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = {
-				"vim",
-				"lua",
-				"python",
-				"c",
-				"cpp",
-				"javascript",
-				"typescript",
-				"json",
-				"sh",
-				"rust",
-				"go",
-				"markdown",
-				"yaml",
-				"toml",
-				"html",
-				"css",
-				"cmake",
-			},
+			pattern = parsers,
 			callback = function()
 				vim.treesitter.start()
 			end,
