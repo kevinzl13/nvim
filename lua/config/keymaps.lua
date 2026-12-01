@@ -10,7 +10,7 @@ local opts = { noremap = true, silent = true }
 -- Normal Mode
 vim.keymap.set("n", "<C-s>", ":w<CR>", opts)
 vim.keymap.set("n", "<C-q>", ":q<CR>", opts)
-vim.keymap.set("n", "<C-x>", ":q!<CR>", opts)
+vim.keymap.set("n", "<A-x>", ":q!<CR>", opts)
 vim.keymap.set("n", "<A-q>", ":bd!<CR>", opts)
 vim.keymap.set("n", "<leader>o", "o<Esc>k", opts)
 
