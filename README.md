@@ -18,6 +18,7 @@ Leader: <Space>
 | ------------- | --------------------------------------- |
 | `Ctrl + s`    | Guardar archivo                         |
 | `Ctrl + q`    | Salir                                   |
+| `Ctrl + x`    | Salir sin guardar cambios               |
 | `<leader>o`   | Crear línea debajo sin entrar en insert |
 | `//`          | Quitar resaltado de búsqueda            |
 | `Tab`         | Siguiente buffer                        |
@@ -225,6 +226,15 @@ css, cmake
 | Atajo        | Acción               |
 | ------------ | -------------------- |
 | `<leader>uh` | Alternar Inlay Hints |
+
+---
+
+# 💬 nvim-http
+
+| Atajo        | Acción                 |
+| ------------ | ---------------------- |
+| `<leader>hr` | Ejecutar petición HTTP |
+| `<leader>hs` | Detener petición HTTP  |
 
 ---
 
