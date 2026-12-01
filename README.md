@@ -19,6 +19,7 @@ Leader: <Space>
 | `Ctrl + s`    | Guardar archivo                         |
 | `Ctrl + q`    | Salir                                   |
 | `Ctrl + x`    | Salir sin guardar cambios               |
+| `Alt + q`     | Cerrar buffer sin guardar cambios       |
 | `<leader>o`   | Crear línea debajo sin entrar en insert |
 | `//`          | Quitar resaltado de búsqueda            |
 | `Tab`         | Siguiente buffer                        |
