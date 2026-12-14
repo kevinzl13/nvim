@@ -241,6 +241,28 @@ nasm, glsl, wgsl
 | `<leader>hr` | Ejecutar petición HTTP |
 | `<leader>hs` | Detener petición HTTP  |
 
+# Multiple cursor
+
+## 🖱️ Multicursor (Nativo Neovim 0.13+)
+
+| Atajo          | Acción                                                                                                                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Q`            | Alterna un cursor múltiple en la posición actual. Con un `[count]` previo, lo coloca en cada coincidencia de la última búsqueda (ej. `/foo` + `5Q`) |
+| `1Q`           | Añade un cursor múltiple sin alternar el estado                                                                                                     |
+| `2Q`           | Elimina un cursor múltiple sin alternar el estado                                                                                                   |
+| `zq{motion}`   | Coloca cursores múltiples en cada objetivo del movimiento indicado (ej. `zqj` coloca cursores en la línea actual y la siguiente)                    |
+| `Ctrl + Click` | Alterna un cursor múltiple en la posición del clic sin mover el cursor principal                                                                    |
+| `CTRL-L`       | Limpia todos los cursores múltiples del buffer actual                                                                                               |
+| `gQ`           | Restaura los cursores múltiples de la sesión anterior (y la posición del cursor principal)                                                          |
+| `]C`           | Salta al siguiente cursor múltiple                                                                                                                  |
+| `[C`           | Salta al anterior cursor múltiple                                                                                                                   |
+| `q=`           | Activa/desactiva el "modo seguimiento". Con él, los movimientos (`w`, `j`, etc.) se ejecutan en todos los cursores, no solo en el principal         |
+| `1q=`          | Fuerza el modo seguimiento activado sin alternar                                                                                                    |
+| `2q=`          | Fuerza el modo seguimiento desactivado sin alternar                                                                                                 |
+| `g CTRL-A`     | Durante una sesión multicursor, inserta un número incremental (1, 2, 3...) en cada cursor. Con un `[count]` previo, elige el número inicial         |
+
+> **Nota:** Las ediciones en modo inserción, normal o visual se "cascadan" a todos los cursores. La operación de deshacer (`u`) revierte todos los cambios de la sesión a la vez. Los registros son locales a cada cursor, y los yanks se unen al finalizar la sesión.
+
 ---
 
 # 🧠 Atajos Nativos de Neovim
@@ -720,19 +742,20 @@ Comandos útiles:
 
 # Atajos esenciales
 
-| Acción                   | Atajo            |
-| ------------------------ | ---------------- |
-| Nueva ventana            | `Ctrl+b c`       |
-| Cambiar ventana          | `Ctrl+b n/p`     |
-| Cambiar por número       | `Ctrl+b 0-9`     |
-| Dividir panel vertical   | `Ctrl+b %`       |
-| Dividir panel horizontal | `Ctrl+b "`       |
-| Moverse entre paneles    | `Ctrl+b flechas` |
-| Maximizar panel          | `Ctrl+b z`       |
-| Cerrar panel             | `Ctrl+b x`       |
-| Copiar texto             | `Ctrl+b [`       |
-| Pegar texto              | `Ctrl+b ]`       |
-| Desconectar sesión       | `Ctrl+b d`       |
-| Volver a tmux            | `tmux attach`    |
-| Ver sesiones             | `tmux ls`        |
-| Ver ayuda                | `Ctrl+b ?`       |
+| Atajo            | Acción                       |
+| :--------------- | :--------------------------- |
+| `Ctrl+b c`       | Nueva ventana                |
+| `Ctrl+b n`       | Cambiar a siguiente ventana  |
+| `Ctrl+b p`       | Cambiar a ventana anterior   |
+| `Ctrl+b 0-9`     | Cambiar a ventana por número |
+| `Ctrl+b %`       | Dividir panel vertical       |
+| `Ctrl+b "`       | Dividir panel horizontal     |
+| `Ctrl+b flechas` | Moverse entre paneles        |
+| `Ctrl+b z`       | Maximizar panel              |
+| `Ctrl+b x`       | Cerrar panel                 |
+| `Ctrl+b [`       | Copiar texto                 |
+| `Ctrl+b ]`       | Pegar texto                  |
+| `Ctrl+b d`       | Desconectar sesión           |
+| `tmux attach`    | Volver a tmux                |
+| `tmux ls`        | Ver sesiones                 |
+| `Ctrl+b ?`       | Ver ayuda                    |
