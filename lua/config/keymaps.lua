@@ -110,6 +110,30 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 -- -- ====================================
+-- -- MULTICURSOR
+-- -- ====================================
+
+-- Saltar al cursor ANTERIOR (Ctrl+j)
+vim.keymap.set("n", "<C-j>", function()
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	local marks = vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, {})
+
+	if #marks > 0 then
+		vim.cmd.normal({ args = { "[C" }, bang = true })
+	end
+end, { desc = "Cursor anterior (solo en multicursor)" })
+
+-- Saltar al cursor SIGUIENTE (Ctrl+k)
+vim.keymap.set("n", "<C-k>", function()
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	local marks = vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, {})
+
+	if #marks > 0 then
+		vim.cmd.normal({ args = { "]C" }, bang = true })
+	end
+end, { desc = "Cursor siguiente (solo en multicursor)" })
+
+-- -- ====================================
 -- -- Linked Editing
 -- -- ====================================
 --

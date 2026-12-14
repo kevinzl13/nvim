@@ -241,27 +241,33 @@ nasm, glsl, wgsl
 | `<leader>hr` | Ejecutar petición HTTP |
 | `<leader>hs` | Detener petición HTTP  |
 
+---
+
 # Multiple cursor
 
 ## 🖱️ Multicursor (Nativo Neovim 0.13+)
 
-| Atajo          | Acción                                                                                                                                              |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Q`            | Alterna un cursor múltiple en la posición actual. Con un `[count]` previo, lo coloca en cada coincidencia de la última búsqueda (ej. `/foo` + `5Q`) |
-| `1Q`           | Añade un cursor múltiple sin alternar el estado                                                                                                     |
-| `2Q`           | Elimina un cursor múltiple sin alternar el estado                                                                                                   |
-| `zq{motion}`   | Coloca cursores múltiples en cada objetivo del movimiento indicado (ej. `zqj` coloca cursores en la línea actual y la siguiente)                    |
-| `Ctrl + Click` | Alterna un cursor múltiple en la posición del clic sin mover el cursor principal                                                                    |
-| `CTRL-L`       | Limpia todos los cursores múltiples del buffer actual                                                                                               |
-| `gQ`           | Restaura los cursores múltiples de la sesión anterior (y la posición del cursor principal)                                                          |
-| `]C`           | Salta al siguiente cursor múltiple                                                                                                                  |
-| `[C`           | Salta al anterior cursor múltiple                                                                                                                   |
-| `q=`           | Activa/desactiva el "modo seguimiento". Con él, los movimientos (`w`, `j`, etc.) se ejecutan en todos los cursores, no solo en el principal         |
-| `1q=`          | Fuerza el modo seguimiento activado sin alternar                                                                                                    |
-| `2q=`          | Fuerza el modo seguimiento desactivado sin alternar                                                                                                 |
-| `g CTRL-A`     | Durante una sesión multicursor, inserta un número incremental (1, 2, 3...) en cada cursor. Con un `[count]` previo, elige el número inicial         |
+| Atajo          | Acción                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| `Q`            | Añade/quita un cursor en la posición actual. Con `[count]`, en cada coincidencia de la última búsqueda |
+| `1Q`           | Añade forzosamente (si ya hay, se queda; si no hay, se añade)                                          |
+| `2Q`           | Elimina forzosamente (si hay, se quita; si no hay, no hace nada)                                       |
+| `zq{motion}`   | Coloca cursores en cada objetivo del movimiento (ej. `zqj` en la línea actual y la siguiente)          |
+| `zqgn`         | Coloca un cursor en cada coincidencia de la búsqueda anterior (ej. `* en la palabra` + `zqgn`)         |
+| `gv`           | En una sesión multicursor, selecciona la palabra completa en cada cursor                               |
+| `Ctrl + Click` | Añade/quita un cursor en la posición del clic                                                          |
+| `CTRL-L`       | Limpia todos los cursores                                                                              |
+| `gQ`           | Restaura la sesión de cursores anterior                                                                |
+| `]C`           | Salta al siguiente cursor                                                                              |
+| `[C`           | Salta al cursor anterior                                                                               |
+| `<C-k>`        | Salta al siguiente cursor (solo con multicursor activo)                                                |
+| `<C-j>`        | Salta al cursor anterior (solo con multicursor activo)                                                 |
+| `q=`           | Activa/desactiva modo seguimiento: los movimientos afectan a todos los cursores                        |
+| `1q=`          | Fuerza modo seguimiento activado                                                                       |
+| `2q=`          | Fuerza modo seguimiento desactivado                                                                    |
+| `g CTRL-A`     | Inserta un número incremental (1, 2, 3...) en cada cursor. Con `[count]`, elige el inicio              |
 
-> **Nota:** Las ediciones en modo inserción, normal o visual se "cascadan" a todos los cursores. La operación de deshacer (`u`) revierte todos los cambios de la sesión a la vez. Los registros son locales a cada cursor, y los yanks se unen al finalizar la sesión.
+> **Nota:** Las ediciones se aplican a todos los cursores. `u` deshace toda la sesión. Los registros son locales por cursor y los yanks se unen al finalizar.
 
 ---
 
